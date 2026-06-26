@@ -16,4 +16,4 @@ The Arabic Calorie Calculator is an iOS app providing a comprehensive database o
 
 ## Contact
 
-Support: support@arabicfoodcalc.app
+Support: Maytham.m.aljubori@gmail.com
