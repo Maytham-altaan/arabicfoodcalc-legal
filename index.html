@@ -1,47 +1,207 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>حاسبة السعرات العربية - Arabic Calorie Calculator</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حاسبة السعرات العربية — تتبّع السعرات وتغذية الأطفال</title>
+<meta name="description" content="تطبيق عربي لتتبّع السعرات الحرارية للأطعمة العربية، مع منحنيات نمو الأطفال واحتياجاتهم اليومية من البروتين والكربوهيدرات.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="حاسبة السعرات العربية">
+<meta property="og:description" content="تتبّع السعرات للأطعمة العربية، ومتابعة نمو الطفل وتغذيته.">
+<meta property="og:image" content="icon.png">
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 24px; line-height: 1.7; color: #1a1a2e; background: linear-gradient(135deg, #1B8A6B 0%, #2ECC71 100%); min-height: 100vh; box-sizing: border-box; }
-  .card { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
-  h1 { color: #1B8A6B; margin-top: 0; font-size: 32px; }
-  h2 { color: #0D6B4F; margin-top: 32px; }
-  .links { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
-  .link-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; background: #1B8A6B; color: #fff; text-decoration: none; border-radius: 12px; font-weight: 600; transition: transform 0.2s, background 0.2s; }
-  .link-btn:hover { background: #0D6B4F; transform: translateY(-2px); }
-  .link-btn.secondary { background: #fff; color: #1B8A6B; border: 2px solid #1B8A6B; }
-  .meta { color: #6B7280; font-size: 14px; margin-top: 24px; }
-  .english { direction: ltr; text-align: left; margin-top: 40px; padding-top: 24px; border-top: 2px dashed #E5E7EB; }
+  :root{
+    --brand:#1B8A6B; --brand-dark:#147056; --brand-soft:#E8F5F0;
+    --bg:#ffffff; --surface:#F7FAF9; --border:#E2EAE7;
+    --text:#12211D; --muted:#5C706A;
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E1614; --surface:#152220; --border:#24352F;
+      --text:#EAF2EF; --muted:#9BB0A9; --brand-soft:#152F27;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Arabic","Helvetica Neue",Arial,sans-serif;
+    line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  a{color:var(--brand);text-decoration:none}
+
+  /* Hero */
+  header{
+    background:linear-gradient(160deg,var(--brand) 0%,var(--brand-dark) 100%);
+    color:#fff; padding:64px 0 72px; text-align:center;
+  }
+  header img.icon{width:104px;height:104px;border-radius:24px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
+  header h1{font-size:clamp(1.9rem,5vw,2.7rem);margin:22px 0 8px;font-weight:800;letter-spacing:-.01em}
+  header p.sub{font-size:clamp(1rem,2.6vw,1.2rem);opacity:.94;margin:0 auto;max-width:34em}
+  .cta{
+    display:inline-block;margin-top:28px;background:#fff;color:var(--brand-dark);
+    padding:14px 34px;border-radius:999px;font-weight:700;font-size:1.05rem;
+    box-shadow:0 6px 20px rgba(0,0,0,.18);
+  }
+  .cta:hover{transform:translateY(-1px)}
+
+  section{padding:56px 0}
+  h2{font-size:1.55rem;margin:0 0 8px;font-weight:800}
+  .lede{color:var(--muted);margin:0 0 30px;max-width:52em}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:22px;
+  }
+  .card h3{margin:0 0 6px;font-size:1.06rem;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .card .ico{
+    width:42px;height:42px;border-radius:12px;background:var(--brand-soft);
+    display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px;
+  }
+
+  .band{background:var(--surface);border-block:1px solid var(--border)}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:start}
+  ul.ticks{list-style:none;padding:0;margin:0}
+  ul.ticks li{padding:7px 0 7px 0;padding-inline-start:28px;position:relative;color:var(--muted)}
+  ul.ticks li::before{
+    content:"✓";position:absolute;inset-inline-start:0;top:7px;
+    color:var(--brand);font-weight:800;
+  }
+
+  .sources{font-size:.9rem;color:var(--muted)}
+  .sources code{background:var(--surface);padding:2px 6px;border-radius:6px;font-size:.85em}
+
+  .notice{
+    border:1px solid var(--border);border-inline-start:4px solid var(--brand);
+    background:var(--surface);border-radius:12px;padding:18px 20px;color:var(--muted);font-size:.95rem;
+  }
+  .notice strong{color:var(--text)}
+
+  footer{padding:40px 0;border-top:1px solid var(--border);color:var(--muted);font-size:.9rem}
+  footer .links{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:14px}
+  footer .links a{font-weight:600}
 </style>
 </head>
 <body>
-<div class="card">
-  <h1>حاسبة السعرات العربية</h1>
-  <p>تطبيق احترافي لتتبع السعرات الحرارية للأطعمة العربية الشائعة. أكثر من 525 صنف، حاسبة احتياج يومي علمية، وتجربة بدون اتصال بالإنترنت.</p>
 
-  <h2>الوثائق القانونية</h2>
-  <div class="links">
-    <a class="link-btn" href="./privacy.html">سياسة الخصوصية</a>
-    <a class="link-btn secondary" href="./terms.html">شروط الاستخدام (EULA)</a>
+<header>
+  <div class="wrap">
+    <img class="icon" src="icon.png" alt="أيقونة التطبيق">
+    <h1>حاسبة السعرات العربية</h1>
+    <p class="sub">تتبّع السعرات الحرارية للأطعمة العربية، ومتابعة نموّ طفلك وتغذيته اليومية — بواجهة عربية كاملة تعمل بدون إنترنت.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6763806264">تحميل من App Store</a>
   </div>
+</header>
 
-  <p class="meta">للدعم: <strong>Maytham.m.aljubori@gmail.com</strong></p>
+<section>
+  <div class="wrap">
+    <h2>ماذا يقدّم التطبيق</h2>
+    <p class="lede">أدوات تغذية عملية مبنية على مراجع علمية معروفة، مصمّمة للمستخدم العربي وأطعمته اليومية.</p>
+    <div class="grid">
 
-  <div class="english">
-    <h1>Arabic Calorie Calculator</h1>
-    <p>A professional iOS/Android app for tracking calories of common Arabic foods. 525+ items, scientific daily calorie calculator, fully offline.</p>
+      <div class="card">
+        <div class="ico">🍽️</div>
+        <h3>قاعدة أطعمة عربية</h3>
+        <p>مئات الأصناف العربية والشرق أوسطية، مع السعرات والبروتين والكربوهيدرات والدهون والألياف لكل صنف.</p>
+      </div>
 
-    <h2>Legal Documents</h2>
-    <div class="links">
-      <a class="link-btn" href="./privacy.html">Privacy Policy</a>
-      <a class="link-btn secondary" href="./terms.html">Terms of Use (EULA)</a>
+      <div class="card">
+        <div class="ico">📊</div>
+        <h3>احتياجك اليومي</h3>
+        <p>حساب السعرات بمعادلة Mifflin-St Jeor، مع توزيع المغذيات الكبرى حسب هدفك.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">📈</div>
+        <h3>منحنيات نموّ الأطفال</h3>
+        <p>الوزن والطول ومؤشر كتلة الجسم مقابل المراجع العالمية، مع النسبة المئوية لكل قياس ومتابعة التغيّر عبر الزمن.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">🥦</div>
+        <h3>خطة تغذية الطفل</h3>
+        <p>احتياج الطفل اليومي من البروتين والكربوهيدرات والألياف حسب العمر، مع حصص الفواكه والخضار والسوائل وساعات النوم.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">🍼</div>
+        <h3>دليل حليب الأطفال</h3>
+        <p>شرح تعليمي لأنواع الحليب الصناعي ودواعي استعمال كل نوع، وحاسبة تحويل المقادير.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">🩺</div>
+        <h3>حالات تحتاج تغذية خاصة</h3>
+        <p>إرشادات غذائية عامة لعدد من الأمراض المزمنة والمتلازمات النادرة عند الأطفال، مع علامات تستدعي مراجعة الطبيب.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">🤰</div>
+        <h3>تغذية الحمل</h3>
+        <p>الاحتياجات الغذائية أثناء الحمل، والمكمّلات الموصى بها طبياً، وحالات شائعة مثل سكري الحمل.</p>
+      </div>
+
+      <div class="card">
+        <div class="ico">🔔</div>
+        <h3>تذكيرات يومية</h3>
+        <p>تنبيهات للماء والوجبات، وتذكير الأم بقياس نموّ طفلها ومواعيد تغذيته.</p>
+      </div>
+
     </div>
-
-    <p class="meta">Support: <strong>Maytham.m.aljubori@gmail.com</strong></p>
   </div>
-</div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>مبني على مراجع معروفة</h2>
+      <p class="lede">القيم المرجعية في التطبيق مأخوذة من مصادر علمية عامة، ومذكورة داخل الشاشات نفسها.</p>
+      <ul class="ticks">
+        <li>معايير النمو الصادرة عن منظمة الصحة العالمية (WHO) ومراكز مكافحة الأمراض (CDC)</li>
+        <li>القيم المرجعية الغذائية (DRI) الصادرة عن الأكاديميات الوطنية الأمريكية</li>
+        <li>الأدلة الغذائية الأمريكية 2020-2025 لحصص الفواكه والخضار</li>
+        <li>توصيات الأكاديمية الأمريكية لطب الأطفال (AAP) لساعات النوم</li>
+      </ul>
+    </div>
+    <div>
+      <h2>خصوصيتك أولاً</h2>
+      <p class="lede">التطبيق مصمّم ليعمل على جهازك، لا على خوادمنا.</p>
+      <ul class="ticks">
+        <li>بيانات القياسات والوجبات تُحفظ على الجهاز</li>
+        <li>يعمل بالكامل بدون اتصال بالإنترنت</li>
+        <li>لا يُطلب منك مشاركة بيانات طفلك الصحية مع أي جهة</li>
+        <li>واجهة عربية كاملة من اليمين إلى اليسار</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="notice">
+      <strong>تنبيه طبي:</strong>
+      هذا التطبيق أداة معلوماتية تثقيفية فقط، وليس بديلاً عن الاستشارة الطبية أو التغذوية المتخصصة.
+      القيم الغذائية تقديرية، ومنحنيات النمو أداة متابعة لا أداة تشخيص.
+      تعثّر النمو أو نقص الوزن عند الطفل له أسباب طبية متعدّدة تحتاج تقييماً وفحوصاً — راجِع طبيب الأطفال.
+      استشر طبيبك أو أخصائي التغذية قبل اتباع أي نظام غذائي، خصوصاً في الحمل والرضاعة والأمراض المزمنة.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">سياسة الخصوصية</a>
+      <a href="terms.html">شروط الاستخدام</a>
+      <a href="https://apps.apple.com/app/id6763806264">App Store</a>
+      <a href="mailto:support@arabicfoodcalc.app">support@arabicfoodcalc.app</a>
+    </div>
+    <div>© 2026 حاسبة السعرات العربية — جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
 </body>
 </html>
